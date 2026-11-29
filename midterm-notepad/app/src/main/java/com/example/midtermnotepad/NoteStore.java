@@ -6,6 +6,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
+import android.text.TextUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,30 +41,38 @@ public class NoteStore {
     /**
      * 查询笔记列表。
      *
+     * <p>筛选条件全部走占位符 + selectionArgs，不做字符串拼接；LIKE 的通配符位置交给
+     * SQLite 处理，用户输入的 % 与 _ 用 ESCAPE 转义，避免被当成通配符。</p>
+     *
      * @param keyword  标题或正文的模糊匹配关键词，null / 空串表示全部
-     * @param category 分类过滤，{@link NotePad#CATEGORY_NONE}-1 之外的负值表示不限
+     * @param category 分类过滤，负值表示不限
      */
     public static List<NoteItem> query(Context context, String keyword, int category, int sort) {
         Uri uri = NotePad.Notes.CONTENT_URI;
-        String selection = null;
-        String[] args = null;
         List<String> parts = new ArrayList<>();
+        List<String> args = new ArrayList<>();
 
         if (category >= 0) {
-            parts.add(NotePad.Notes.COLUMN_NAME_CATEGORY + "=" + category);
+            parts.add(NotePad.Notes.COLUMN_NAME_CATEGORY + "=?");
+            args.add(String.valueOf(category));
         }
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            String like = "%" + keyword.trim().replace("'", "''") + "%";
-            parts.add("(" + NotePad.Notes.COLUMN_NAME_TITLE + " LIKE '" + like + "' OR "
-                    + NotePad.Notes.COLUMN_NAME_NOTE + " LIKE '" + like + "')");
+
+        String word = keyword == null ? "" : keyword.trim();
+        if (!word.isEmpty()) {
+            String like = "%" + escapeLike(word) + "%";
+            parts.add("(" + NotePad.Notes.COLUMN_NAME_TITLE + " LIKE ? ESCAPE '\\' OR "
+                    + NotePad.Notes.COLUMN_NAME_NOTE + " LIKE ? ESCAPE '\\')");
+            args.add(like);
+            args.add(like);
         }
-        if (!parts.isEmpty()) {
-            selection = join(parts, " AND ");
-        }
+
+        String selection = parts.isEmpty() ? null : TextUtils.join(" AND ", parts);
+        String[] selectionArgs = args.isEmpty() ? null : args.toArray(new String[0]);
 
         List<NoteItem> result = new ArrayList<>();
         ContentResolver resolver = context.getContentResolver();
-        try (Cursor cursor = resolver.query(uri, PROJECTION, selection, args, sortOrder(sort))) {
+        try (Cursor cursor = resolver.query(uri, PROJECTION, selection, selectionArgs,
+                sortOrder(sort))) {
             if (cursor == null) {
                 return result;
             }
@@ -135,14 +144,8 @@ public class NoteStore {
         context.getContentResolver().delete(uri, null, null);
     }
 
-    private static String join(List<String> parts, String sep) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < parts.size(); i++) {
-            if (i > 0) {
-                sb.append(sep);
-            }
-            sb.append(parts.get(i));
-        }
-        return sb.toString();
+    /** 转义 LIKE 通配符，配合 SQL 里的 ESCAPE '\' 使用。 */
+    private static String escapeLike(String word) {
+        return word.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 }

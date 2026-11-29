@@ -23,6 +23,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -168,8 +169,7 @@ public class NotesListActivity extends AppCompatActivity implements NoteAdapter.
                 if (token != reloadToken || isFinishing()) {
                     return;
                 }
-                adapter.submit(notes, kw, getResources().getColor(
-                        Prefs.theme(this) == Prefs.THEME_DARK ? R.color.highlight : R.color.highlight, null));
+                adapter.submit(notes, kw, ContextCompat.getColor(this, R.color.highlight));
                 boolean searching = !kw.isEmpty() || category != FILTER_ALL;
                 if (notes.isEmpty()) {
                     emptyState.setVisibility(View.VISIBLE);
@@ -179,15 +179,18 @@ public class NotesListActivity extends AppCompatActivity implements NoteAdapter.
                     emptyState.setVisibility(View.GONE);
                 }
                 toolbar.setSubtitle(notes.isEmpty() ? null : (searching
-                        ? ("筛选 " + notes.size() + " 条 · 共 " + total + " 条")
-                        : ("共 " + total + " 条笔记")));
+                        ? getString(R.string.list_subtitle_filtered, notes.size(), total)
+                        : getString(R.string.list_subtitle_all, total)));
             });
         });
     }
 
+    /** 搜索框输入防抖用；只取消自己上一次挂起的 reload，不动 Handler 上其它消息。 */
+    private final Runnable reloadTask = this::reload;
+
     private void scheduleReload() {
-        main.removeCallbacksAndMessages(null);
-        main.postDelayed(this::reload, 220);
+        main.removeCallbacks(reloadTask);
+        main.postDelayed(reloadTask, 220);
     }
 
     // ------------------------------------------------------------------ 菜单
@@ -324,25 +327,35 @@ public class NotesListActivity extends AppCompatActivity implements NoteAdapter.
         startActivity(intent);
     }
 
+    /** 长按菜单的菜单项 id，用具名常量代替裸数字。 */
+    private static final int MENU_OPEN = 0;
+    private static final int MENU_COPY = 1;
+    private static final int MENU_DELETE = 2;
+
     @Override
     public void onLongClick(NoteItem note, View anchor) {
         PopupMenu menu = new PopupMenu(this, anchor);
-        menu.getMenu().add(0, 1, 0, "打开").setIcon(android.R.drawable.ic_menu_edit);
-        menu.getMenu().add(0, 2, 1, "复制正文").setIcon(android.R.drawable.ic_menu_set_as);
-        menu.getMenu().add(0, 3, 2, "删除").setIcon(android.R.drawable.ic_menu_delete);
+        menu.getMenu().add(Menu.NONE, MENU_OPEN, 0, R.string.item_open)
+                .setIcon(android.R.drawable.ic_menu_edit);
+        menu.getMenu().add(Menu.NONE, MENU_COPY, 1, R.string.item_copy_body)
+                .setIcon(android.R.drawable.ic_menu_set_as);
+        menu.getMenu().add(Menu.NONE, MENU_DELETE, 2, R.string.action_delete)
+                .setIcon(android.R.drawable.ic_menu_delete);
         menu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
-                case 1:
+                case MENU_OPEN:
                     onClick(note);
                     return true;
-                case 2:
+                case MENU_COPY:
                     ClipboardManager clipboard =
                             (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                    clipboard.setPrimaryClip(ClipData.newPlainText("笔记",
-                            note.displayTitle() + "\n" + (note.note == null ? "" : note.note)));
+                    clipboard.setPrimaryClip(ClipData.newPlainText(
+                            getString(R.string.clip_label),
+                            UI.displayTitle(this, note) + "\n"
+                                    + (note.note == null ? "" : note.note)));
                     toast(getString(R.string.toast_copied));
                     return true;
-                case 3:
+                case MENU_DELETE:
                     confirmDelete(note);
                     return true;
                 default:
@@ -373,7 +386,7 @@ public class NotesListActivity extends AppCompatActivity implements NoteAdapter.
         io.execute(() -> {
             List<NoteItem> notes = NoteStore.query(this, kw, category, sortMode);
             try {
-                String name = ExportBackup.exportMarkdown(this, notes);
+                ExportBackup.exportMarkdown(this, notes);
                 main.post(() -> toast(getString(R.string.export_done, notes.size())));
             } catch (Exception e) {
                 main.post(() -> toast(getString(R.string.io_failed, e.getMessage())));
@@ -385,7 +398,7 @@ public class NotesListActivity extends AppCompatActivity implements NoteAdapter.
         io.execute(() -> {
             List<NoteItem> notes = NoteStore.query(this, null, FILTER_ALL, sort);
             try {
-                String name = ExportBackup.backupJson(this, notes);
+                ExportBackup.backupJson(this, notes);
                 main.post(() -> toast(getString(R.string.backup_done, notes.size())));
             } catch (Exception e) {
                 main.post(() -> toast(getString(R.string.io_failed, e.getMessage())));

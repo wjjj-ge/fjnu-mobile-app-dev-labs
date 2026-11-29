@@ -50,6 +50,20 @@
     <string name="action_cancel">取消</string>
     <string name="action_delete">删除</string>
 
+    <!-- 列表副标题：全部 / 筛选态 -->
+    <string name="list_subtitle_all">共 %1$d 条笔记</string>
+    <string name="list_subtitle_filtered">筛选 %1$d 条 · 共 %2$d 条</string>
+
+    <!-- 长按条目菜单 -->
+    <string name="item_open">打开</string>
+    <string name="item_copy_body">复制正文</string>
+    <string name="clip_label">笔记</string>
+
+    <!-- 编辑器页标题 / 空标题占位 -->
+    <string name="title_new_note">新建笔记</string>
+    <string name="title_edit_note">编辑笔记</string>
+    <string name="note_untitled">无标题笔记</string>
+
     <string name="editor_meta">创建 %1$s · 修改 %2$s · %3$d 字</string>
     <string name="export_done">已导出 %1$d 条笔记 → Download/NotePad</string>
     <string name="backup_done">已备份 %1$d 条笔记 → Download/NotePad</string>

@@ -1,5 +1,6 @@
 package com.example.midtermnotepad;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.text.Spannable;
@@ -80,16 +81,17 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.Holder> {
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         NoteItem note = data.get(position);
-        int color = UI.categoryColor(note.category);
+        Context context = holder.itemView.getContext();
+        int color = UI.categoryColor(context, note.category);
 
-        holder.title.setText(highlight(note.displayTitle(), color));
+        holder.title.setText(highlight(UI.displayTitle(context, note), color));
         holder.strip.setBackgroundColor(color);
 
         GradientDrawable badge = new GradientDrawable();
         badge.setColor(color);
-        badge.setCornerRadius(holder.itemView.getResources().getDisplayMetrics().density * 4);
+        badge.setCornerRadius(context.getResources().getDisplayMetrics().density * 4);
         holder.category.setBackground(badge);
-        holder.category.setText(UI.categoryLabel(note.category));
+        holder.category.setText(UI.categoryLabel(context, note.category));
 
         if (showSnippet) {
             holder.snippet.setVisibility(View.VISIBLE);

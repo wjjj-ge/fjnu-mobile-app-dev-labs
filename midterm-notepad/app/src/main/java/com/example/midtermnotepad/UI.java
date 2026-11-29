@@ -1,10 +1,12 @@
 package com.example.midtermnotepad;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Color;
 import android.view.View;
 import android.view.Window;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -59,34 +61,42 @@ public final class UI {
         });
     }
 
-    public static int categoryColor(int category) {
+    /** 分类色值统一来自 res/values/colors.xml，避免 Java 里再写一遍十六进制。 */
+    public static int categoryColor(Context context, int category) {
         switch (category) {
             case NotePad.CATEGORY_LIFE:
-                return Color.parseColor("#E8846B");
+                return ContextCompat.getColor(context, R.color.cat_life);
             case NotePad.CATEGORY_STUDY:
-                return Color.parseColor("#4C8DFF");
+                return ContextCompat.getColor(context, R.color.cat_study);
             case NotePad.CATEGORY_WORK:
-                return Color.parseColor("#2E9E6B");
+                return ContextCompat.getColor(context, R.color.cat_work);
             case NotePad.CATEGORY_IDEA:
-                return Color.parseColor("#B26BE8");
+                return ContextCompat.getColor(context, R.color.cat_idea);
             default:
-                return Color.parseColor("#9AA6AF");
+                return ContextCompat.getColor(context, R.color.cat_none);
         }
     }
 
-    public static String categoryLabel(int category) {
+    /** 分类中文名统一来自 res/values/strings.xml，与列表顶部的 chip 共用同一份文案。 */
+    public static String categoryLabel(Context context, int category) {
         switch (category) {
             case NotePad.CATEGORY_LIFE:
-                return "生活";
+                return context.getString(R.string.cat_life);
             case NotePad.CATEGORY_STUDY:
-                return "学习";
+                return context.getString(R.string.cat_study);
             case NotePad.CATEGORY_WORK:
-                return "工作";
+                return context.getString(R.string.cat_work);
             case NotePad.CATEGORY_IDEA:
-                return "灵感";
+                return context.getString(R.string.cat_idea);
             default:
-                return "未分类";
+                return context.getString(R.string.cat_none);
         }
+    }
+
+    /** 标题为空时的占位文案。 */
+    public static String displayTitle(Context context, NoteItem note) {
+        String title = note.title == null ? "" : note.title.trim();
+        return title.isEmpty() ? context.getString(R.string.note_untitled) : title;
     }
 
     /** 列表摘要：压掉换行，截到 120 字；有关键词时围绕第一处命中截取。 */

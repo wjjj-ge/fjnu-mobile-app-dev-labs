@@ -21,8 +21,4 @@ public class NoteItem {
         this.modified = modified;
         this.category = category;
     }
-
-    public String displayTitle() {
-        return title == null || title.trim().isEmpty() ? "无标题笔记" : title;
-    }
 }

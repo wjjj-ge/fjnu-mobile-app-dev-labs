@@ -50,8 +50,8 @@ public final class ExportBackup {
                 .append("　笔记数：").append(notes.size()).append("\n\n");
 
         for (NoteItem note : notes) {
-            sb.append("## ").append(note.displayTitle()).append("\n\n");
-            sb.append("- 分类：").append(UI.categoryLabel(note.category)).append("\n");
+            sb.append("## ").append(UI.displayTitle(context, note)).append("\n\n");
+            sb.append("- 分类：").append(UI.categoryLabel(context, note.category)).append("\n");
             sb.append("- 创建：").append(READABLE.format(new Date(note.created))).append("\n");
             sb.append("- 修改：").append(READABLE.format(new Date(note.modified))).append("\n\n");
             String body = note.note == null ? "" : note.note.trim();
@@ -75,7 +75,7 @@ public final class ExportBackup {
                 o.put("created", note.created);
                 o.put("modified", note.modified);
                 o.put("category", note.category);
-                o.put("categoryName", UI.categoryLabel(note.category));
+                o.put("categoryName", UI.categoryLabel(context, note.category));
             } catch (Exception ignored) {
             }
             array.put(o);

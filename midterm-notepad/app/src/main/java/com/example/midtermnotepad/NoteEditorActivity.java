@@ -41,7 +41,7 @@ public class NoteEditorActivity extends AppCompatActivity {
     private int category = NotePad.CATEGORY_NONE;
     private boolean dirty;
     private boolean loaded;
-    private String screenTitle = "新建笔记";
+    private String screenTitle = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,10 +108,10 @@ public class NoteEditorActivity extends AppCompatActivity {
         etContent.addTextChangedListener(watcher);
 
         if (noteId > 0) {
-            screenTitle = "编辑笔记";
+            screenTitle = getString(R.string.title_edit_note);
             load();
         } else {
-            screenTitle = "新建笔记";
+            screenTitle = getString(R.string.title_new_note);
             created = System.currentTimeMillis();
             loaded = true;
             checkChip(NotePad.CATEGORY_NONE);
