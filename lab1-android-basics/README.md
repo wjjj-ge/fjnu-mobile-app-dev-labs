@@ -1,5 +1,7 @@
 # FirstLab · Android 运行环境自检与 Activity 生命周期观测台
 
+![实验1 封面：生命周期观测台与运行环境自检](docs/cover.png)
+
 福建师范大学 · 移动软件开发 · 实验1（Android 开发基础）
 
 > **交付状态：已完成**（tag `lab1`）。9 个生命周期回调全部上屏，四类场景（首次启动 / 跳转返回 / 旋转重建 / 前后台）均已实机实测，5 张截图见 `docs/screenshots/`，原始 `logcat` 见 `logcat-Lab1Lifecycle.txt`；`run-debug.bat` 可一键编译安装。
