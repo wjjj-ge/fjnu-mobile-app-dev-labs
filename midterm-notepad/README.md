@@ -227,6 +227,17 @@ CREATE TABLE notes (
 `Seed` 只在 debuggable 包、且库为空时写入 6 条中文示例笔记（时间戳错开），保证一进 App 就能看到六档时间格式、分类色条、搜索高亮都在工作；release 包不写。
 文案本身也讲逻辑：第 4 条是「公交上的晚霞」而不是「地铁上的晚霞」——地铁在地下跑，窗外看不到天色。
 
+### 9 代码规范上守的几条约定
+
+写的时候刻意守住下面几条，避免同一份信息在两个地方各写一遍：
+
+- **界面文案只在 `res/values/strings.xml` 定义一处**。Java 里不出现界面中文字面量；`UI.categoryLabel()` 读的也是 `cat_*`，与列表顶部 chip 用的是同一份文案，改一处即全局一致。
+- **分类色值只在 `res/values/colors.xml` 定义一处**。Java 侧用 `ContextCompat.getColor()` 取，不再重复写十六进制。
+- **查询条件全部参数化**。`NoteStore.query()` 用 `?` 占位符 + `selectionArgs`，不做字符串拼接；`LIKE` 里的 `%` / `_` 由 `ESCAPE '\'` 转义——实测在搜索框输入 `%` 返回 0 条，而不是把全表列出来。
+- **不留魔法数字**。长按菜单的 id 是 `MENU_OPEN / MENU_COPY / MENU_DELETE` 常量。
+- **不粗暴清 Handler**。搜索防抖只 `removeCallbacks(reloadTask)` 撤自己那一条，不用 `removeCallbacksAndMessages(null)`（那会把 `ContentObserver` 触发的刷新一起清掉）。
+- **带参数的数字走格式串**。副标题用 `list_subtitle_filtered` =「筛选 %1$d 条 · 共 %2$d 条」，不在 Java 里拼字符串。
+
 ## 八、构建与运行
 
 环境要求：JDK 21、Android SDK（`compileSdk 37`）、一台 API 24+ 的设备或模拟器。
@@ -315,7 +326,8 @@ cd D:\Android\Sdk\platform-tools
 | `ea6b6e9` | README 写明搜索注入命令要在电脑终端执行、页面前台先 `force-stop` |
 | `c288c81` | README 扩充为完整项目说明（功能一览、架构、数据模型、验证矩阵、已知限制、版本记录） |
 | `50b1694` | README 与根目录 README 回填 CSDN 博客链接 |
-| 最终交付（tag **`midterm`**） | 指向上一条提交之后的最终状态：排序单选对话框、中文搜索截图（21 张）、完整项目说明与博客链接 |
+| `9f41885` | 代码规范整改：文案与色值收敛到 `strings.xml` / `colors.xml`、`NoteStore.query()` 改参数化、去掉重复三元与未使用变量、菜单 id 改常量 |
+| 最终交付（tag **`midterm`**） | 指向本表最后一条提交（含 `9f41885` 的整改）：排序单选对话框、中文搜索截图（21 张）、完整项目说明与博客链接 |
 
 > **两个标签的分工**：`midterm-first` 固定冻结 11-18 的首版交付 `b1d7c3f`（17 张截图、排序还是子菜单），作为"按期交付"的时间点留证；`midterm` 指向最终版，老师按标签查看会看到排序对话框与中文搜索。**日常查看直接看默认分支 `main` 即可，两者内容一致。**
 
