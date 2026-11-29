@@ -114,6 +114,7 @@ fjnu-mobile-app-dev-labs/
    ├─ README.md              该实验的说明与实测结论
    ├─ app/                   源码、布局、资源
    ├─ docs/screenshots/      证据截图
+   ├─ docs/cover.png         封面（1440×810，与 CSDN 博客同款）
    ├─ logcat-Lab1Lifecycle.txt
    └─ run-debug.bat          一键编译安装
 ```
