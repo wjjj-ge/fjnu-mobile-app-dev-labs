@@ -1,5 +1,7 @@
 # 实验3 · Android 界面组件（Lab3Components）
 
+![实验3 封面：界面组件实战，五道题一个 App](docs/cover.png)
+
 《移动软件开发》实验三：ListView（SimpleAdapter + Toast + 通知）、自定义 AlertDialog（`setView()`）、XML 定义菜单（PopupMenu + 两个子菜单）、ActionMode 上下文菜单、RecyclerView（Adapter + ViewHolder + 局部刷新）。五道题在同一个工程里，首页是题目目录，点卡片进对应实现。
 
 > **交付状态：已完成**（tag `lab3`）。五题全部实现并实机验证，18 张截图见 `docs/screenshots/`，`run-debug.bat` 可一键编译安装。
