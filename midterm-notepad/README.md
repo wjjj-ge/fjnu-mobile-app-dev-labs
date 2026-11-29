@@ -1,5 +1,7 @@
 # 期中实验 · NotePad 记事本应用改造（MidtermNotePad）
 
+![期中实验封面：NotePad 记事本应用改造](docs/cover.png)
+
 《移动软件开发》期中实验项目。以 AOSP 的 NotePad 示例为底子，保留 `ContentProvider + ContentResolver` 架构，补齐「列表时间戳」「标题/正文查询」两项基本要求，并在其之上扩展五类附加功能：三套主题、笔记分类、笔记排序、导出与备份恢复、偏好设置。
 
 - **源码**：<https://github.com/wjjj-ge/fjnu-mobile-app-dev-labs>（`midterm-notepad/` 目录，默认分支 `main`）
@@ -327,6 +329,7 @@ cd D:\Android\Sdk\platform-tools
 | `c288c81` | README 扩充为完整项目说明（功能一览、架构、数据模型、验证矩阵、已知限制、版本记录） |
 | `50b1694` | README 与根目录 README 回填 CSDN 博客链接 |
 | `9f41885` | 代码规范整改：文案与色值收敛到 `strings.xml` / `colors.xml`、`NoteStore.query()` 改参数化、去掉重复三元与未使用变量、菜单 id 改常量 |
+| 封面入库 | 四个子项目各在 `docs/cover.png` 存放 1440×810 的 CSDN 封面，README 顶部直接引用 |
 | 最终交付（tag **`midterm`**） | 指向本表最后一条提交（含 `9f41885` 的整改）：排序单选对话框、中文搜索截图（21 张）、完整项目说明与博客链接 |
 
 > **两个标签的分工**：`midterm-first` 固定冻结 11-18 的首版交付 `b1d7c3f`（17 张截图、排序还是子菜单），作为"按期交付"的时间点留证；`midterm` 指向最终版，老师按标签查看会看到排序对话框与中文搜索。**日常查看直接看默认分支 `main` 即可，两者内容一致。**
@@ -369,6 +372,7 @@ midterm-notepad/
 │  ├─ res/values/                  strings / colors / themes（三套）
 │  └─ res/drawable/                ic_back / ic_empty_note / ic_launcher_note / bg_category
 ├─ screenshots/                    实机运行截图（1080×2400，21 张）
+├─ docs/cover.png                  博客 / 文档用封面（1440×810）
 ├─ run-debug.bat                   一键编译安装
 └─ README.md                       本文件
 ```
