@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">实验4-Intent</string>
+    <string name="app_subtitle">Android Intent 实践 · Photo Picker 图片选择 / 隐式 Intent 工具箱</string>
+    <string name="menu_hint">点击任意一题，进入对应的 Intent 实现</string>
+
+    <string name="nav_01_no">01</string>
+    <string name="nav_01_title">Photo Picker 图片选择</string>
+    <string name="nav_01_desc">PickVisualMedia 拉起系统照片选择器，选完回显、再选覆盖预览</string>
+    <string name="nav_01_tag">ActivityResultContracts / PickVisualMedia / content:// URI</string>
+
+    <string name="nav_02_no">02</string>
+    <string name="nav_02_title">隐式 Intent 工具箱</string>
+    <string name="nav_02_desc">网页、拨号、短信、地图、邮件、分享、系统设置七个入口</string>
+    <string name="nav_02_tag">ACTION_VIEW / ACTION_DIAL / ACTION_SENDTO / ACTION_SEND</string>
+
+    <!-- 目录页底部：Intent 的两种写法 -->
+    <string name="cheat_title">Intent 的两种写法</string>
+    <string name="cheat_explicit_title">显式 Intent</string>
+    <string name="cheat_explicit">点名目标组件：new Intent(this, XxxActivity.class)，同一应用内跳转最常用</string>
+    <string name="cheat_implicit_title">隐式 Intent</string>
+    <string name="cheat_implicit">只说 Action + Data + Category + MIME Type，由系统挑一个能处理的应用</string>
+    <string name="cheat_note">本实验两道题都走隐式 Intent：实验一交给系统的 Photo Picker，实验二分别交给浏览器、拨号、短信、地图、邮件、分享面板和系统设置。</string>
+
+    <!-- 实验一：Photo Picker 图片选择与预览 -->
+    <string name="sub_01">系统照片选择器 · PickVisualMedia · 只授权选中的那一张</string>
+    <string name="picker_empty">暂无图片</string>
+    <string name="picker_badge">已选图片</string>
+    <string name="picker_choose">选择图片</string>
+    <string name="picker_reselect">重新选择</string>
+    <string name="picker_loading">读取图片…</string>
+    <string name="picker_load_failed">读取所选图片失败，请重新选择</string>
+    <string name="picker_tip">Photo Picker 由系统托管：应用不需要申请存储权限，只拿到你选中的这一张图片的 URI。</string>
+    <string name="picker_meta">%1$s · %2$d × %3$d · %4$s</string>
+    <string name="picker_meta_noname">%1$d × %2$d · %3$s</string>
+    <string name="picker_size_unknown">大小未知</string>
+    <string name="picker_learn_title">这张图里练到的三件事</string>
+    <string name="picker_learn_1">用 ActivityResultLauncher 注册 PickVisualMedia，点按钮才拉起系统选择器</string>
+    <string name="picker_learn_2">返回的是 content:// URI：用 ContentResolver 读文件名、尺寸、大小，再解码成 Bitmap</string>
+    <string name="picker_learn_3">takePersistableUriPermission 持久化授权，App 重启后仍能显示上次选的那张</string>
+
+    <!-- 实验二：Intent 工具箱 -->
+    <string name="sub_02">七种隐式 Intent · Action / Data / Category / MIME Type</string>
+    <string name="tool_hint">点一个按钮：系统按 Action + Data 去匹配能处理的应用</string>
+    <string name="btn_web">打开网页</string>
+    <string name="btn_web_action">ACTION_VIEW · https</string>
+    <string name="btn_dial">打开拨号界面</string>
+    <string name="btn_dial_action">ACTION_DIAL · tel:</string>
+    <string name="btn_sms">编辑短信</string>
+    <string name="btn_sms_action">ACTION_SENDTO · smsto:</string>
+    <string name="btn_map">打开地图</string>
+    <string name="btn_map_action">ACTION_VIEW · geo:</string>
+    <string name="btn_mail">编辑邮件</string>
+    <string name="btn_mail_action">ACTION_SENDTO · mailto:</string>
+    <string name="btn_share">分享文本</string>
+    <string name="btn_share_action">ACTION_SEND · text/plain</string>
+    <string name="btn_settings">打开系统设置</string>
+    <string name="btn_settings_action">Settings.ACTION_SETTINGS</string>
+    <string name="chooser_title">分享文本</string>
+
+    <string name="trace_title">最近一次 Intent 记录</string>
+    <string name="trace_idle">还没有发出过 Intent，点上面任意一个按钮试试</string>
+    <string name="trace_sent">已发出「%1$s」→ %2$s</string>
+    <string name="trace_missing">「%1$s」没有找到能处理的应用（ActivityNotFoundException）</string>
+    <string name="trace_denied">「%1$s」被系统拒绝（SecurityException）</string>
+    <string name="toast_no_app">没有找到可以处理「%1$s」的应用</string>
+    <string name="toast_denied">系统拒绝了「%1$s」的请求</string>
+    <string name="tool_tip">按钮右侧是各按钮发出的 Action；目标应用不存在时 catch 住 ActivityNotFoundException，用 Toast 提示而不是崩溃。</string>
+
+    <!-- 页头返回 -->
+    <string name="back_arrow">‹  返回</string>
+</resources>
