@@ -4,7 +4,7 @@
 
 《移动软件开发》实验四：Photo Picker 图片选择与预览（系统照片选择器选图 → 回显 → 重选覆盖预览 → 重启后仍保留）、隐式 Intent 工具箱（网页 / 拨号 / 短信 / 地图 / 邮件 / 分享 / 系统设置 7 个入口，外加目标应用缺失时的异常兜底）。两道题在同一个工程里，首页是题目目录，点卡片进对应实现。
 
-> **交付状态：已完成**（tag `lab4`）。两道题全部实现并实机验证，16 张截图见 `docs/screenshots/`，`run-debug.bat` 可一键编译安装。
+> **交付状态：已完成**（tag `lab4`）。两道题全部实现并实机验证，16 张截图见 `docs/screenshots/`，两张原理图（隐式 Intent 匹配流程、Photo Picker 跨进程往返）见 `docs/diagrams/`，`run-debug.bat` 可一键编译安装。
 >
 > **图文版实验记录**：CSDN · Android Intent 实验（博客发布后回填链接）
 
@@ -46,6 +46,14 @@
 | 返回后的「最近一次 Intent 记录」 | 目标应用缺失：Toast + 记录，不崩溃 |
 | --- | --- |
 | ![记录](docs/screenshots/15-toolbox-trace.png) | ![缺应用](docs/screenshots/16-missing-toast.png) |
+
+## 原理图
+
+博客里用的两张原理示意图（Pillow 绘制，脚本 `docs/diagrams/make_diagrams.py`）：
+
+| 图 1 · 隐式 Intent 的匹配流程 | 图 2 · Photo Picker 的跨进程往返 |
+| --- | --- |
+| ![隐式 Intent 匹配流程](docs/diagrams/17-intent-matching.png) | ![Photo Picker 跨进程往返](docs/diagrams/18-picker-flow.png) |
 
 ## 各题的关键做法
 
@@ -119,6 +127,7 @@ lab4-android-intent/
 │  │  ├─ drawable/                   卡片、按钮、预览框、角标、图标
 │  │  └─ values/                     colors / strings / themes
 ├─ docs/screenshots/                 实机运行截图（1080×2400）
+├─ docs/diagrams/                    两张原理图 + 绘图脚本 make_diagrams.py
 ├─ docs/cover.png                    封面（1440×810）
 └─ run-debug.bat                     一键编译安装
 ```
