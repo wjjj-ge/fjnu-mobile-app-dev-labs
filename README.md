@@ -24,6 +24,13 @@
   </tr>
   <tr>
     <td align="center" colspan="3">
+      <img src="lab4-android-intent/docs/screenshots/01-main.png" width="260"><br>
+      <b>实验 4 · Android Intent</b><br>
+      <sub>Photo Picker 图片选择与预览 + 隐式 Intent 工具箱（七个入口 + 异常兜底）</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3">
       <img src="midterm-notepad/screenshots/01-list.png" width="260"><br>
       <b>期中实验 · NotePad 记事本应用</b><br>
       <sub>时间戳 + 标题/正文查询，另加主题、分类、排序、导出备份、偏好设置五类扩展</sub>
@@ -41,8 +48,9 @@
 | 实验 2 | [`lab2-android-layout/`](lab2-android-layout/) | Android 界面布局：线性 / 表格 / 约束 ×2 / Compose | 五题合一的目录式 App、8 张实机截图、五套布局技法逐题说明 | [CSDN · 实验2](https://blog.csdn.net/wjjj_ge/article/details/170990569) |
 | 实验 3 | [`lab3-android-components/`](lab3-android-components/) | Android 界面组件：ListView / 自定义对话框 / XML 菜单 / ActionMode / RecyclerView | 五题合一的目录式 App、18 张实机截图、Toast 与通知、多选删除、RecyclerView 局部刷新 | [CSDN · 实验3](https://blog.csdn.net/wjjj_ge/article/details/171045093) |
 | 期中实验 | [`midterm-notepad/`](midterm-notepad/) | NotePad 记事本改造：时间戳、标题/正文查询，外加主题、分类、排序、导出备份、偏好设置 | ContentProvider 扩字段、搜索高亮（中英文）、三套主题、排序单选对话框、Markdown 导出与 JSON 备份恢复（去重）、21 张实机截图 | [博客](https://blog.csdn.net/wjjj_ge/article/details/171106541) |
+| 实验 4 | [`lab4-android-intent/`](lab4-android-intent/) | Android Intent：Photo Picker 图片选择与预览 + 隐式 Intent 工具箱 | 两道题合一的目录式 App、16 张实机截图、系统照片选择器（回显 / 重选 / 重启保留）、七个隐式 Intent 与 `ActivityNotFoundException` 兜底 | 待发布后回填 |
 
-后续实验按 `lab4-xxx/`、`lab5-xxx/` 续加，并在上表补一行。
+后续实验按 `lab5-xxx/` 续加，并在上表补一行。
 
 ## 各实验说明
 
@@ -73,6 +81,13 @@
   - 附加功能：导出 Markdown 与备份 JSON 到 `Download/NotePad`，恢复按「同标题 + 同修改时间」去重，保留原时间戳
   - 附加功能：字号 12–24sp、默认排序、列表摘要开关等偏好设置
   - 数据层沿用 NotePad 的 ContentProvider 架构，表结构升到 v2 加 `category`，`notifyChange` + `ContentObserver` 自动刷新列表
+
+- **实验 4**：[`lab4-android-intent/README.md`](lab4-android-intent/README.md)
+  - Photo Picker：`ActivityResultContracts.PickVisualMedia` 拉起系统照片选择器，零存储权限、只拿到选中那一张的 `content://` URI
+  - 选图回显：`OpenableColumns` 读元数据（Photo Picker 返回的显示名是脱敏的媒体 id）+ `ImageDecoder` / `BitmapFactory` 采样到最长边 1080；空态 / 已选角标 / 重新选择三态
+  - 持久化：`takePersistableUriPermission` + `SharedPreferences`，覆盖安装并杀进程重开后仍是上次选的图
+  - 隐式 Intent 工具箱：`ACTION_VIEW`（网页 / 地图 `geo:`）、`ACTION_DIAL`（`tel:`）、`ACTION_SENDTO`（`smsto:` / `mailto:`）、`ACTION_SEND`（`text/plain` + `createChooser`）、`Settings.ACTION_SETTINGS`
+  - 异常兜底：`ActivityNotFoundException` → Toast + 「最近一次 Intent 记录」；临时 `pm disable-user` 停用 Chrome 验证过缺应用分支
 
 ## 实测要点（Android 16 / API 36）
 
@@ -119,16 +134,16 @@ fjnu-mobile-app-dev-labs/
    └─ run-debug.bat          一键编译安装
 ```
 
-`lab2-android-layout/`、`lab3-android-components/`、`midterm-notepad/` 结构同上，各自是能独立构建的 Gradle 工程。
+`lab2-android-layout/`、`lab3-android-components/`、`lab4-android-intent/`、`midterm-notepad/` 结构同上，各自是能独立构建的 Gradle 工程。
 
-每个实验完成后打一个 tag（`lab1`、`lab2`、`lab3`、`midterm`），方便按版本点开查看当时的完成状态。
+每个实验完成后打一个 tag（`lab1`、`lab2`、`lab3`、`lab4`、`midterm`），方便按版本点开查看当时的完成状态。
 
 ## 提交与版本约定
 
 - **每个实验一条主体提交**：标题只写 `实验 N：主题`，实现细节、修正记录、截图数量全部放进提交正文，避免标题被某一次修 bug 的提交顶掉；
 - **同一实验的收尾/修正提交沿用 `实验 N：` 前缀**，不另起标题、不并入主体提交（例如实验2 的收尾提交），这样目录行始终读成「实验 N：主题」；
 - **提交正文写「这个实验做了什么」**：逐题列练到的知识点、实测结论与修正记录；补链接、改索引、加署名这类文档改动不写进实验提交的正文（GitHub 上悬停目录行读到的就是这段正文）；
-- **每个实验完成打一个 tag**（`lab1`、`lab2`、`lab3`、期中实验用 `midterm`），按包名进对应提交；
+- **每个实验完成打一个 tag**（`lab1`、`lab2`、`lab3`、`lab4`，期中实验用 `midterm`），按包名进对应提交；
 - **仓库层面的改动**（索引、目录约定、说明）单独用 `课程仓库：…` 前缀提交，不混进某个实验的提交里。
 
 ## 作者
